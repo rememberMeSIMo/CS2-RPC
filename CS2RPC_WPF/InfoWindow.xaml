@@ -1,0 +1,231 @@
+<Window x:Class="CS2RPC_WPF.InfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CS2 RPC Info" Height="640" Width="420"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI">
+    <Border Margin="8" CornerRadius="12" Background="#050C1A"
+            BorderBrush="#1A3055" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="52"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Border Grid.Row="0" CornerRadius="12,12,0,0" Background="#040E1C"
+                    MouseLeftButtonDown="TitleBar_MouseDown">
+                <Grid Margin="14,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="7" Height="7" CornerRadius="4" Background="#FF6600" Margin="0,0,8,0"/>
+                        <TextBlock Text="Info  &amp;  Emoji Guide" FontSize="13" FontWeight="Bold" Foreground="#D8E8F5"/>
+                    </StackPanel>
+                    <Button HorizontalAlignment="Right" Content="✕" Width="26" Height="26"
+                            Foreground="#E84B3A" Click="BtnClose_Click" Cursor="Hand" VerticalAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#040E1C" BorderBrush="#2A1A1A" BorderThickness="1" CornerRadius="5">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#1A0505"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content — no scrollbar, everything visible -->
+            <StackPanel Grid.Row="1" Margin="16,14,16,0">
+
+                <!-- Section: Emoji guide -->
+                <TextBlock Text="DISCORD RPC EMOJI GUIDE" FontSize="10" FontWeight="Bold"
+                           Foreground="#FF6600" Margin="0,0,0,10"/>
+
+                <Border CornerRadius="8" Background="#0A1D35" BorderBrush="#1A3A60" BorderThickness="1" Padding="14,10" Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <!-- Left column -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="🏆" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Team score" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="CT score : T score" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="❤" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Health" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Current HP alive" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="☠" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Dead" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Dead this round" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="★" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="MVP Stars" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Stars this match" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👁" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Spectating" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Watching a player" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <!-- Right column -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="💣" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Bomb Planted" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Bomb is live" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="✅" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Defused" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="CT wins round" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="💥" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Exploded" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="T wins round" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                                <TextBlock Text="🎮" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Lobby" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Party size X/Y" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⏱" FontSize="17" Width="28" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Warmup" FontSize="12" FontWeight="SemiBold" Foreground="#D8E8F5"/>
+                                    <TextBlock Text="Pre-game phase" FontSize="10" Foreground="#5A8AB0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Section: About -->
+                <TextBlock Text="ABOUT" FontSize="10" FontWeight="Bold"
+                           Foreground="#FF6600" Margin="0,0,0,10"/>
+                <Border CornerRadius="8" Background="#0A1D35" BorderBrush="#1A3A60" BorderThickness="1" Padding="14,12" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="CS2 RPC  v1.1" FontSize="16" FontWeight="Bold" Foreground="#D8E8F5" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#8AB0D0" LineHeight="20">
+                            Discord Rich Presence for Counter-Strike 2. Displays live match stats, map, team, HP and K/D on your Discord profile in real time.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Section: Links -->
+                <TextBlock Text="LINKS" FontSize="10" FontWeight="Bold"
+                           Foreground="#FF6600" Margin="0,0,0,10"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- GitHub -->
+                    <Button Grid.Column="0" Height="44" Click="BtnGitHub_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bg" Background="#0A1D35" BorderBrush="#1A3A60" BorderThickness="1" CornerRadius="8">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                                            <Canvas Width="24" Height="24">
+                                                <Path Fill="#D8E8F5" Data="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="GitHub" FontSize="13" FontWeight="Bold" Foreground="#D8E8F5"/>
+                                            <TextBlock Text="rememberMeSIMo" FontSize="10" Foreground="#5A8AB0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bg" Property="BorderBrush" Value="#FF6600"/>
+                                        <Setter TargetName="Bg" Property="Background" Value="#112240"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Bg" Property="Background" Value="#0A1828"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- Steam -->
+                    <Button Grid.Column="2" Height="44" Click="BtnSteamProfile_Click" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Bg" Background="#0A1D35" BorderBrush="#1A3A60" BorderThickness="1" CornerRadius="8">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Viewbox Width="18" Height="18" Margin="0,0,8,0">
+                                            <Canvas Width="24" Height="24">
+                                                <Path Fill="#D8E8F5" Data="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.497 1.009 2.453-.4.957-1.497 1.41-2.454 1.013zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Steam" FontSize="13" FontWeight="Bold" Foreground="#D8E8F5"/>
+                                            <TextBlock Text="rememberMeSIMo" FontSize="10" Foreground="#5A8AB0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Bg" Property="BorderBrush" Value="#FF6600"/>
+                                        <Setter TargetName="Bg" Property="Background" Value="#112240"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Bg" Property="Background" Value="#0A1828"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Grid>
+
+            </StackPanel>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="#040E1C" CornerRadius="0,0,12,12"
+                    BorderBrush="#112240" BorderThickness="0,1,0,0">
+                <TextBlock Text="Made by rememberMeSIMo  ·  CS2 RPC v1.1"
+                           FontSize="11" Foreground="#1A3A55"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>
